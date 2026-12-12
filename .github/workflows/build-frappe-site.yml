@@ -1,0 +1,53 @@
+name: Build XECUTO frontend for Frappe Cloud
+
+on:
+  push:
+    branches:
+      - frappe-cloud-deploy
+    paths-ignore:
+      - "xecuto_website/public/site/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: xecuto-frappe-site-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout deployment branch
+        uses: actions/checkout@v4
+        with:
+          ref: frappe-cloud-deploy
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: client
+        run: npm install --no-audit --no-fund
+
+      - name: Build React website into Frappe public assets
+        working-directory: client
+        run: npm run build
+
+      - name: Commit generated website assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add xecuto_website/public/site
+          if git diff --cached --quiet; then
+            echo "No generated asset changes."
+          else
+            git commit -m "Build XECUTO frontend assets for Frappe Cloud"
+            git push origin HEAD:frappe-cloud-deploy
+          fi
