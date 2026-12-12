@@ -3,8 +3,6 @@ import { createRoot } from 'react-dom/client'
 import { ArrowUpRight, Play, Menu, X, ChevronRight, Send, CheckCircle2 } from 'lucide-react'
 import './styles.css'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
-
 const episodes = [
   { no: '01', title: 'The Stock That Never Matches', category: 'INVENTORY & OPERATIONS', description: 'When the system says one thing and the warehouse says another, where do you begin?', tag: 'COMING SOON' },
   { no: '02', title: 'The Sales Team That Never Reports', category: 'SALES & PEOPLE', description: 'A sales team is busy every day. But can the business see what is actually happening?', tag: 'IN DEVELOPMENT' },
@@ -29,12 +27,16 @@ function App() {
     e.preventDefault()
     setStatus('sending')
     try {
-      const response = await fetch(`${API_URL}/api/contact`, {
+      const response = await fetch('/api/method/xecuto_website.api.submit_contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Frappe-CSRF-Token': window.csrf_token || ''
+        },
         body: JSON.stringify(form)
       })
-      if (!response.ok) throw new Error('Request failed')
+      const result = await response.json()
+      if (!response.ok || result.exc || result.message?.success !== true) throw new Error(result.message || 'Request failed')
       setStatus('success')
       setForm({ name: '', email: '', message: '' })
     } catch {
