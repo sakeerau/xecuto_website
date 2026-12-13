@@ -17,6 +17,7 @@ def submit_contact(name: str, email: str, message: str):
     if len(name) > 120 or len(email) > 254 or len(message) > 5000:
         frappe.throw("One or more fields exceed the allowed length.")
 
+    # Reject malformed addresses while allowing normal email characters.
     if not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", email):
         frappe.throw("Please provide a valid email address.")
 
