@@ -3,7 +3,7 @@ name: Build XECUTO frontend for Frappe Cloud
 on:
   push:
     branches:
-      - frappe-cloud-deploy
+      - main
     paths-ignore:
       - "xecuto_website/public/site/**"
   workflow_dispatch:
@@ -19,10 +19,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout deployment branch
+      - name: Checkout main branch
         uses: actions/checkout@v4
         with:
-          ref: frappe-cloud-deploy
+          ref: main
           fetch-depth: 0
 
       - name: Set up Node.js
@@ -47,5 +47,5 @@ jobs:
             echo "No generated asset changes."
           else
             git commit -m "Build XECUTO frontend assets for Frappe Cloud"
-            git push origin HEAD:frappe-cloud-deploy
+            git push origin HEAD:main
           fi
