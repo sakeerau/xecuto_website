@@ -7,8 +7,18 @@ dotenv.config()
 const app = express()
 const PORT = process.env.PORT || 5000
 
+const allowedOrigins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+
 app.use(helmet())
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }))
+app.use(cors({
+  origin(origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true)
+    return callback(new Error('Origin not allowed by CORS'))
+  }
+}))
 app.use(express.json({ limit: '20kb' }))
 
 app.get('/api/health', (_req, res) => {
@@ -28,12 +38,17 @@ app.post('/api/contact', (req, res) => {
   if (!name?.trim() || !email?.trim() || !message?.trim()) {
     return res.status(400).json({ error: 'Name, email and message are required.' })
   }
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ error: 'Please provide a valid email address.' })
   }
-  // Connect to an email, CRM or database provider before production launch.
-  console.log('XECUTO contact enquiry:', { name: name.trim(), email: email.trim(), message: message.trim(), receivedAt: new Date().toISOString() })
+  // Replace this log with a durable email/CRM/database integration before launch.
+  console.log('XECUTO contact enquiry:', {
+    name: name.trim(),
+    email: email.trim(),
+    message: message.trim(),
+    receivedAt: new Date().toISOString()
+  })
   return res.status(201).json({ success: true, message: 'Enquiry received.' })
 })
 
-app.listen(PORT, () => console.log(`XECUTO API listening on port ${PORT}`))
+app.listen(PORT, '0.0.0.0', () => console.log(`XECUTO API listening on port ${PORT}`))
