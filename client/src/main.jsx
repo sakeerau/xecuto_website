@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowUpRight, Play, Menu, X, ChevronRight, Send, CheckCircle2 } from 'lucide-react'
 import './styles.css'
+import Admin from './admin.jsx'
 
 const episodes = [
   { no: '01', title: 'The Stock That Never Matches', category: 'INVENTORY & OPERATIONS', description: 'When the system says one thing and the warehouse says another, where do you begin?', tag: 'COMING SOON' },
@@ -164,4 +165,4 @@ function App() {
   </div>
 }
 
-createRoot(document.getElementById('root')).render(<App />)
+createRoot(document.getElementById('root')).render(window.location.pathname.startsWith('/admin') ? <Admin /> : <App />)
