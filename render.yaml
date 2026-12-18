@@ -4,6 +4,8 @@ services:
     name: xecuto-web
     runtime: static
     plan: free
+    repo: https://github.com/sakeerau/xecuto_website
+    branch: main
     rootDir: client
     buildCommand: npm install && npm run build
     staticPublishPath: dist
@@ -20,6 +22,8 @@ services:
     name: xecuto-api
     runtime: node
     plan: free
+    repo: https://github.com/sakeerau/xecuto_website
+    branch: main
     rootDir: server
     buildCommand: npm install
     startCommand: npm start
