@@ -27,14 +27,21 @@ function App() {
     e.preventDefault()
     setStatus('sending')
     try {
+      const isFrappeBuild = import.meta.env.MODE === 'frappe'
       const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
-      const response = await fetch(`${apiBase}/api/contact`, {
+      const endpoint = isFrappeBuild
+        ? '/api/method/xecuto_website.api.submit_contact'
+        : `${apiBase}/api/contact`
+      const headers = { 'Content-Type': 'application/json' }
+      if (isFrappeBuild) headers['X-Frappe-CSRF-Token'] = window.csrf_token || ''
+      const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers,
         body: JSON.stringify(form)
       })
       const result = await response.json()
-      if (!response.ok || result.success !== true) throw new Error(result.error || 'Request failed')
+      const accepted = isFrappeBuild ? result.message?.success === true : result.success === true
+      if (!response.ok || result.exc || !accepted) throw new Error(result.error || result.message || 'Request failed')
       setStatus('success')
       setForm({ name: '', email: '', message: '' })
     } catch {
