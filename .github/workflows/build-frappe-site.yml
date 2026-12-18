@@ -36,7 +36,7 @@ jobs:
 
       - name: Build React website into Frappe public assets
         working-directory: client
-        run: npm run build
+        run: npm run build -- --mode frappe
 
       - name: Commit generated website assets
         run: |
