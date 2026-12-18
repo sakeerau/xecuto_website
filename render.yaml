@@ -1,9 +1,8 @@
 services:
-  # React/Vite public website
+  # React/Vite public website - static sites are free by default
   - type: web
     name: xecuto-web
     runtime: static
-    plan: free
     repo: https://github.com/sakeerau/xecuto_website
     branch: main
     rootDir: client
