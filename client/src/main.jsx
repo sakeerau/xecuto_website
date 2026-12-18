@@ -27,16 +27,14 @@ function App() {
     e.preventDefault()
     setStatus('sending')
     try {
-      const response = await fetch('/api/method/xecuto_website.api.submit_contact', {
+      const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+      const response = await fetch(`${apiBase}/api/contact`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Frappe-CSRF-Token': window.csrf_token || ''
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form)
       })
       const result = await response.json()
-      if (!response.ok || result.exc || result.message?.success !== true) throw new Error(result.message || 'Request failed')
+      if (!response.ok || result.success !== true) throw new Error(result.error || 'Request failed')
       setStatus('success')
       setForm({ name: '', email: '', message: '' })
     } catch {
