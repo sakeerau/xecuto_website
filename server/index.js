@@ -8,7 +8,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 dotenv.config()
 const app=express(), PORT=process.env.PORT||5000
-const dir=process.env.UPLOAD_DIR||'/var/data/xecuto-assets'
+const dir=process.env.UPLOAD_DIR||'/tmp/xecuto-assets'
 fs.mkdirSync(dir,{recursive:true})
 const slots=['brand_logo','hero_character','approach_observe','approach_identify','approach_analyze','approach_plan','approach_organise','approach_execute','approach_align','approach_systems','approach_growth','approach_results','approach_partner']
 const types={'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','image/svg+xml':'.svg'}
