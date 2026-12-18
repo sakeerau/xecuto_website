@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { createRoot } from 'react-dom/client'
 import { ArrowLeft, UploadCloud, Image as ImageIcon, LogOut, CheckCircle2, AlertCircle, LoaderCircle } from 'lucide-react'
 import './admin.css'
 
@@ -88,4 +87,4 @@ function Admin() {
     <footer className="admin-footer">XECUTO · THE BUSINESS EXECUTOR <span>I WILL DO IT.</span></footer>
   </div>
 }
-createRoot(document.getElementById('root')).render(<Admin />)
+export default Admin
