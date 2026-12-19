@@ -35,3 +35,71 @@
 .philosophy-copy p{font-size:11px;line-height:1.8;color:var(--muted);margin:0;min-height:40px}
 @media(max-width:850px){.philosophy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.uploaded-hero-art{height:390px}.uploaded-manifesto-art{height:390px}}
 @media(max-width:560px){.philosophy-grid{grid-template-columns:1fr}.philosophy-image{height:260px}.uploaded-hero-art{height:320px}.uploaded-manifesto-art{height:340px}.uploaded-brand-logo{max-width:155px;max-height:42px}}
+
+
+/* Responsive layout corrections: narrow phones, tablets and short landscape viewports */
+html,body,#root{width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+.site-shell{width:100%;min-width:0;overflow-x:clip}
+img{max-width:100%}
+.hero,.section,.problem-band,.manifesto,.contact-grid,.footer{min-width:0}
+.hero-copy,.hero-art,.section-heading-row,.section-heading-row>*{min-width:0}
+.hero h1{font-size:clamp(3.35rem,8.2vw,7.25rem);overflow-wrap:normal}
+.section h2,.problem-band h2,.contact h2{font-size:clamp(2.55rem,6vw,4.9rem);overflow-wrap:anywhere}
+.ticker{width:100%;overflow:hidden}
+.ticker div{width:max-content;min-width:100%;animation:xecuto-marquee 34s linear infinite;text-align:left;padding-left:100%;will-change:transform}
+@keyframes xecuto-marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(max-width:1100px){
+  .hero{padding-left:6%;padding-right:6%;gap:1.5rem}
+  .hero h1{font-size:clamp(4rem,9vw,6.8rem)}
+  .hero-art{min-height:470px}
+  .character-stage{transform:scale(.88)}
+  .section-heading-row{gap:28px}
+}
+@media(max-width:850px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:0;padding-top:48px;padding-bottom:28px}
+  .hero-copy{padding:8px 0 0}
+  .hero-art{min-height:0;height:auto;margin:8px 0 22px}
+  .art-frame{width:100%}
+  .character-stage{height:clamp(300px,65vw,430px);transform:none}
+  .uploaded-hero-art{width:100%;height:100%;max-height:430px;object-fit:contain}
+  .art-caption{bottom:-4px;left:2%;right:2%;font-size:clamp(7px,1.5vw,9px)}
+  .hero-bottom{margin-top:16px;gap:14px}
+  .section-heading-row{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+  .section-heading-row>p{max-width:620px;margin:0}
+}
+@media(max-width:560px){
+  .header{padding-left:6%;padding-right:6%}
+  .hero{padding-left:6%;padding-right:6%;padding-top:42px}
+  .hero h1{font-size:clamp(3.55rem,14vw,4.75rem);line-height:.9;letter-spacing:-1.8px}
+  .hero-lead{font-size:18px}
+  .hero-text{font-size:13px;line-height:1.75}
+  .hero-art{margin-top:12px}
+  .character-stage{height:clamp(270px,82vw,340px)}
+  .character-stage:before{width:min(90vw,330px);height:min(90vw,330px)}
+  .art-orbit.orbit-one{width:95%;height:170px}
+  .art-orbit.orbit-two{width:105%;height:210px}
+  .hero-bottom{font-size:7px;letter-spacing:.7px}
+  .section h2,.problem-band h2,.contact h2{font-size:clamp(2.45rem,11.2vw,3.25rem);letter-spacing:-1.2px;line-height:.93}
+  .section-heading-row{margin:22px 0 34px}
+  .philosophy-grid{grid-template-columns:minmax(0,1fr)}
+  .philosophy-card{width:100%}
+  .philosophy-image{height:auto;aspect-ratio:4/3}
+  .philosophy-copy p{min-height:0}
+  .manifesto-image{min-height:320px;max-height:380px}
+  .manifesto-character{max-width:100%;transform:scale(.78)}
+  .uploaded-manifesto-art{height:340px;max-width:100%}
+  .contact-grid{grid-template-columns:minmax(0,1fr)}
+  .contact-form{min-width:0}
+  .contact-form input,.contact-form textarea{width:100%;min-width:0}
+  .footer{gap:16px}
+}
+@media (orientation:landscape) and (max-height:600px) and (min-width:700px){
+  .hero{min-height:0;padding-top:34px;padding-bottom:52px;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:3vw}
+  .hero-copy{padding:0}
+  .hero h1{font-size:clamp(3.5rem,7vw,6rem);margin:18px 0}
+  .hero-art{min-height:390px}
+  .character-stage{height:390px}
+  .uploaded-hero-art{height:370px}
+  .hero-bottom{bottom:14px}
+  .section{padding-top:72px;padding-bottom:72px}
+}
