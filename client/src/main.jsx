@@ -187,4 +187,6 @@ function App() {
   </div>
 }
 
-createRoot(document.getElementById('root')).render(window.location.pathname.startsWith('/admin') ? <Admin /> : <App />)
+const isAdminHost = window.location.hostname.toLowerCase() === 'admin.xecuto.com'
+const isAdminPath = window.location.pathname === '/admin' || window.location.pathname.startsWith('/admin/')
+createRoot(document.getElementById('root')).render(isAdminHost || isAdminPath ? <Admin /> : <App />)
