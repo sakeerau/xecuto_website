@@ -14,3 +14,24 @@
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 @media(max-width:850px){.header{height:75px}.mobile-toggle{display:block}.nav{display:none;position:absolute;top:74px;left:0;right:0;background:#071a39;padding:22px 7%;flex-direction:column;align-items:stretch;border-bottom:1px solid #d9a52c55}.nav-open{display:flex}.nav .nav-cta{justify-content:center}.hero{grid-template-columns:1fr;padding-top:55px}.hero-copy{padding-bottom:0}.hero-art{min-height:430px;margin-top:10px}.art-frame{max-width:460px}.orbit-one{width:420px;height:220px}.orbit-two{width:470px;height:270px}.hero-bottom{position:static;grid-column:1;margin-top:15px}.section{padding:80px 7%}.section-heading-row{display:block}.section-heading-row>p{margin-top:22px}.steps{grid-template-columns:repeat(2,1fr)}.step:nth-child(2){border-right:0}.step:nth-child(n+3){border-top:1px solid #ffffff20}.episode-grid{grid-template-columns:1fr 1fr}.manifesto{grid-template-columns:1fr}.manifesto-image{max-height:460px;min-height:420px}.manifesto-copy{padding:65px 8%}.contact-grid{gap:40px}.footer{flex-wrap:wrap}.footer-tag{margin-left:0}}
 @media(max-width:560px){.hero{padding-left:6%;padding-right:6%;min-height:0}.hero h1{font-size:76px}.hero-art{min-height:340px}.character-stage{height:340px;transform:scale(.78)}.hero-bottom{font-size:7px;letter-spacing:1px}.hero-bottom span:first-child{max-width:50%}.hero-bottom span:last-child{max-width:45%}.hero-actions{align-items:flex-start;flex-direction:column}.section{padding:70px 6%}.section h2,.problem-band h2{font-size:52px}.steps{grid-template-columns:1fr}.step,.step:not(:first-child){padding:24px 5px;border-right:0;border-top:1px solid #ffffff20}.step:first-child{border-top:0}.step h3{margin-top:18px}.problem-band{padding:70px 7%}.episode-grid{grid-template-columns:1fr}.episode-visual{height:190px}.manifesto-copy{padding:60px 7%}.manifesto h2{font-size:66px}.contact-grid{grid-template-columns:1fr;gap:45px}.contact h2{font-size:54px}.footer{padding:30px 6%;gap:18px}.footer>p{width:100%;order:3}.footer-tag{margin-left:auto}.footer small{width:100%;order:4}}
+
+
+/* Uploaded XECUTO artwork and the complete 11-pillar philosophy */
+.uploaded-brand-logo{display:block;max-width:190px;width:auto;max-height:48px;object-fit:contain;object-position:left center}
+.uploaded-hero-art{position:relative;z-index:2;display:block;width:min(100%,470px);height:490px;object-fit:contain;filter:drop-shadow(0 24px 28px #0008)}
+.uploaded-manifesto-art{display:block;width:min(100%,470px);height:470px;object-fit:contain;filter:drop-shadow(0 24px 28px #0008)}
+.philosophy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.philosophy-card{min-width:0;background:#0a2046;border:1px solid #ffffff1c;overflow:hidden;transition:transform .22s,border-color .22s}
+.philosophy-card:hover{transform:translateY(-5px);border-color:#d9a52c88}
+.philosophy-image{height:235px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#193b72,#07152e 76%)}
+.philosophy-image img{width:100%;height:100%;object-fit:cover;display:block}
+.philosophy-number{position:absolute;top:13px;left:14px;background:#071735d9;border:1px solid #d9a52c99;color:#f5d77d;padding:7px 10px;font-size:9px;font-weight:900;letter-spacing:1.5px}
+.philosophy-placeholder{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#f4d06c}
+.philosophy-placeholder span{font-family:'Barlow Condensed';font-size:76px;font-weight:900;opacity:.85}
+.philosophy-placeholder b{font-family:'Barlow Condensed';font-size:21px;letter-spacing:2px}
+.philosophy-copy{padding:21px 22px 24px}
+.philosophy-copy>span{font-size:8px;letter-spacing:1.7px;font-weight:800;color:var(--gold2)}
+.philosophy-copy h3{font-family:'Barlow Condensed';font-size:27px;letter-spacing:1px;margin:10px 0 7px}
+.philosophy-copy p{font-size:11px;line-height:1.8;color:var(--muted);margin:0;min-height:40px}
+@media(max-width:850px){.philosophy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.uploaded-hero-art{height:390px}.uploaded-manifesto-art{height:390px}}
+@media(max-width:560px){.philosophy-grid{grid-template-columns:1fr}.philosophy-image{height:260px}.uploaded-hero-art{height:320px}.uploaded-manifesto-art{height:340px}.uploaded-brand-logo{max-width:155px;max-height:42px}}
