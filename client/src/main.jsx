@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { ArrowUpRight, Play, Menu, X, ChevronRight, Send, CheckCircle2 } from 'lucide-react'
 import './styles.css'
