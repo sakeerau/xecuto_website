@@ -4,6 +4,21 @@ import { ArrowUpRight, Play, Menu, X, ChevronRight, Send, CheckCircle2 } from 'l
 import './styles.css'
 import Admin from './admin.jsx'
 
+const API = (import.meta.env.VITE_API_URL || 'https://xecuto-api.onrender.com').replace(/\\/$/, '')
+const philosophy = [
+  ['01','OBSERVE','See the business as it really operates.'],
+  ['02','IDENTIFY','Separate symptoms from the actual problem.'],
+  ['03','ANALYSE','Understand causes, impact and connections.'],
+  ['04','PLAN','Choose practical actions with clear ownership.'],
+  ['05','ORGANISE','Bring order to people, work and information.'],
+  ['06','EXECUTE','Turn decisions into action on the ground.'],
+  ['07','ALIGN','Get teams moving towards the same outcome.'],
+  ['08','SYSTEMISE','Build processes and systems that sustain the change.'],
+  ['09','IMPROVE','Measure what matters and keep refining.'],
+  ['10','DELIVER RESULTS','Make the improvement visible and measurable.'],
+  ['11','PARTNER','Stay accountable and help the business move forward.']
+]
+
 const episodes = [
   { no: '01', title: 'The Stock That Never Matches', category: 'INVENTORY & OPERATIONS', description: 'When the system says one thing and the warehouse says another, where do you begin?', tag: 'COMING SOON' },
   { no: '02', title: 'The Sales Team That Never Reports', category: 'SALES & PEOPLE', description: 'A sales team is busy every day. But can the business see what is actually happening?', tag: 'IN DEVELOPMENT' },
@@ -22,6 +37,12 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('')
+  const [assets, setAssets] = useState({})
+
+  useEffect(() => {
+    fetch(API + '/api/assets').then(r => r.ok ? r.json() : Promise.reject()).then(data => setAssets(data.assets || {})).catch(() => setAssets({}))
+  }, [])
+  const assetUrl = (key) => assets[key]?.url ? (assets[key].url.startsWith('http') ? assets[key].url : API + assets[key].url) + '?v=' + (assets[key].updatedAt || '') : ''
 
   const closeMenu = () => setMenuOpen(false)
   const submit = async (e) => {
@@ -82,7 +103,7 @@ function App() {
         <div className="hero-art">
           <div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/>
           <div className="art-frame">
-            <div className="character-stage"><CharacterMark/><div className="stage-caption">THE BUSINESS EXECUTOR</div></div>
+            <div className="character-stage">{assetUrl('hero_character') ? <img className="uploaded-hero-art" src={assetUrl('hero_character')} alt="Official XECUTO character artwork"/> : <CharacterMark/>}<div className="stage-caption">THE BUSINESS EXECUTOR</div></div>
           </div>
           <div className="art-caption"><span>01 / THE CHARACTER</span><span>BUILT FOR ACTION</span></div>
         </div>
@@ -97,13 +118,14 @@ function App() {
           <h2>LESS TALK.<br/><span>MORE GETTING IT DONE.</span></h2>
           <p>Business challenges rarely exist in isolation. People, processes, information and systems all have to work together. That's where XECUTO steps in.</p>
         </div>
-        <div className="steps">
-          {[
-            ['01', 'OBSERVE', 'Get close to the work. See what is really happening, not just what the reports say.'],
-            ['02', 'UNDERSTAND', 'Find the root of the problem across people, process and information.'],
-            ['03', 'ORGANISE', 'Bring clarity to responsibilities, workflows and the tools people use.'],
-            ['04', 'EXECUTE', 'Turn the plan into action and make the improved way of working real.']
-          ].map(([n, title, body]) => <article className="step" key={n}><span className="step-no">{n}</span><h3>{title}</h3><p>{body}</p><span className="step-arrow"><ArrowUpRight size={18}/></span></article>)}
+        <div className="philosophy-grid">
+          {philosophy.map(([n, title, body], i) => {
+            const key = ['approach_observe','approach_identify','approach_analyze','approach_plan','approach_organise','approach_execute','approach_align','approach_systems','approach_growth','approach_results','approach_partner'][i]
+            return <article className="philosophy-card" key={n}>
+              <div className="philosophy-image">{assetUrl(key) ? <img src={assetUrl(key)} alt={title + ' — XECUTO philosophy'}/> : <div className="philosophy-placeholder"><span>{n}</span><b>{title}</b></div>}<span className="philosophy-number">{n}</span></div>
+              <div className="philosophy-copy"><span>THE XECUTO PHILOSOPHY</span><h3>{title}</h3><p>{body}</p></div>
+            </article>
+          })}
         </div>
       </section>
 
@@ -130,7 +152,7 @@ function App() {
       </section>
 
       <section className="manifesto" id="about">
-        <div className="manifesto-image"><div className="manifesto-character"><CharacterMark/></div></div>
+        <div className="manifesto-image"><div className="manifesto-character">{assetUrl('hero_character') ? <img className="uploaded-manifesto-art" src={assetUrl('hero_character')} alt="XECUTO — The Business Executor"/> : <CharacterMark/>}</div></div>
         <div className="manifesto-copy">
           <div className="section-kicker">04 — THE XECUTO MINDSET</div>
           <h2>DON'T JUST<br/>POINT AT THE<br/><span>PROBLEM.</span></h2>
