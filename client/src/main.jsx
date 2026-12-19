@@ -75,7 +75,7 @@ function App() {
     <div className="top-glow" />
     <header className="header">
       <a className="wordmark" href="#home" onClick={closeMenu} aria-label="XECUTO home">
-        <span className="wordmark-main">XECUTO<span className="wordmark-dot">.</span></span>
+        {assetUrl('brand_logo') ? <img className="uploaded-brand-logo" src={assetUrl('brand_logo')} alt="XECUTO"/> : <span className="wordmark-main">XECUTO<span className="wordmark-dot">.</span></span>}
         <span className="wordmark-sub">THE BUSINESS EXECUTOR</span>
       </a>
       <button className="mobile-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
