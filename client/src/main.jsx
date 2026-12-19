@@ -4,7 +4,7 @@ import { ArrowUpRight, Play, Menu, X, ChevronRight, Send, CheckCircle2 } from 'l
 import './styles.css'
 import Admin from './admin.jsx'
 
-const API = (import.meta.env.VITE_API_URL || 'https://xecuto-api.onrender.com').replace(/\/$/, '')
+const API = import.meta.env.VITE_API_URL || 'https://xecuto-api.onrender.com'
 const philosophy = [
   ['01','OBSERVE','See the business as it really operates.'],
   ['02','IDENTIFY','Separate symptoms from the actual problem.'],
