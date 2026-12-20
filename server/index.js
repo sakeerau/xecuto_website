@@ -13,7 +13,7 @@ const slots = ['brand_logo','hero_character','approach_observe','approach_identi
 const types = {'image/jpeg':'.jpg','image/png':'.png','image/webp':'.webp','image/svg+xml':'.svg'}
 const origins = (process.env.CLIENT_ORIGIN || 'http://localhost:5173,https://xecuto-web.onrender.com,https://xecuto.com,https://www.xecuto.com,https://admin.xecuto.com').split(',').map(x => x.trim())
 const bucket = process.env.R2_BUCKET_NAME || ''
-const publicBase = (process.env.R2_PUBLIC_BASE_URL || '').replace(/\\/$/, '')
+const publicBase = (process.env.R2_PUBLIC_BASE_URL || '').replace(/\/+$/, '')
 const s3 = process.env.R2_ACCOUNT_ID && process.env.R2_ACCESS_KEY_ID && process.env.R2_SECRET_ACCESS_KEY
   ? new S3Client({ region: 'auto', endpoint: `https://${process.env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`, credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY } })
   : null
@@ -21,7 +21,7 @@ app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }))
 app.use(cors({ origin(o, cb) { if (!o || origins.includes(o)) return cb(null, true); cb(new Error('Origin not allowed')) } }))
 app.use(express.json({ limit: '20kb' }))
 function auth(req, res, next) {
-  const expected = process.env.XECUTO_ADMIN_PASSWORD || '', got = (req.headers.authorization || '').replace(/^Bearer\\s+/i, '')
+  const expected = process.env.XECUTO_ADMIN_PASSWORD || '', got = (req.headers.authorization || '').replace(/^Bearer\s+/i, '')
   const a = Buffer.from(got), b = Buffer.from(expected)
   if (!expected || a.length !== b.length || !crypto.timingSafeEqual(a, b)) return res.status(401).json({ error: 'Admin password is invalid or not configured.' })
   next()
@@ -75,7 +75,7 @@ app.post('/api/admin/upload', auth, (req, res) => {
 app.post('/api/contact', (req, res) => {
   const { name, email, message } = req.body || {}
   if (!name?.trim() || !email?.trim() || !message?.trim()) return res.status(400).json({ error: 'Name, email and message are required.' })
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) return res.status(400).json({ error: 'Please provide a valid email address.' })
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Please provide a valid email address.' })
   console.log('XECUTO contact enquiry:', { name: name.trim(), email: email.trim(), message: message.trim(), receivedAt: new Date().toISOString() })
   res.status(201).json({ success: true, message: 'Enquiry received.' })
 })
